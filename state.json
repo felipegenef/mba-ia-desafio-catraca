@@ -1,8 +1,8 @@
 {
-  "F1": {"status":"completed","report":"docs/F1/reports/01.md"},
-  "F2": {"status":"completed","report":"docs/F2/reports/01.md"},
-  "F3": {"status":"completed","report":"docs/F3/reports/01.md"},
-  "F4": {"status":"completed","report":"docs/F4/reports/01.md"},
-  "F5": {"status":"completed","report":"docs/F5/reports/01.md"},
-  "F6": {"status":"completed","report":"docs/F6/reports/01.md"}
+  "F1": {"status":"completed","report":"docs/F1/reports/02.md"},
+  "F2": {"status":"completed","report":"docs/F2/reports/02.md"},
+  "F3": {"status":"completed","report":"docs/F3/reports/02.md"},
+  "F4": {"status":"completed","report":"docs/F4/reports/02.md"},
+  "F5": {"status":"completed","report":"docs/F5/reports/02.md"},
+  "F6": {"status":"completed","report":"docs/F6/reports/02.md"}
 }
