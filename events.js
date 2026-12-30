@@ -9,8 +9,7 @@ export function initEvents(db) {
     location TEXT NOT NULL,starts_at TEXT NOT NULL,capacity INTEGER NOT NULL CHECK(capacity>0),
     price_cents INTEGER NOT NULL CHECK(price_cents>0),
     status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published','cancelled'))) STRICT;
-    CREATE INDEX IF NOT EXISTS owner_events ON events(owner_id);
-    CREATE VIEW IF NOT EXISTS inventory AS SELECT *,capacity AS available FROM events;`)
+    CREATE INDEX IF NOT EXISTS owner_events ON events(owner_id);`)
 }
 
 export function catalog(db) {
@@ -30,7 +29,7 @@ function values(form) {
 function editor(esc,event) {
   const date = event && new Date(event.starts_at)
   const local = date ? new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,16) : ''
-  return `<form method="post">
+  return `<form method="post" action="${event?'/gestao/'+event.id:'/gestao'}">
     <label>Nome<input name="name" required value="${esc(event?.name??'')}"></label>
     <label>Local<input name="location" required value="${esc(event?.location??'')}"></label>
     <label>Início<input type="datetime-local" name="startsAt" required value="${local}"></label>
@@ -84,8 +83,7 @@ export function manage(db,{user,path,post,form,html,redirect,esc}) {
   }
   const button = (suffix,label)=>`<form method="post" action="${url}/${suffix}"><button>${label}</button></form>`
   return html(`<h1>${esc(event.name)}</h1><p>${labels[event.status]}</p><p role="status">${esc(message)}</p>
-    ${panel(db,id)}${event.status==='cancelled'?'':`<section>${editor(esc,event)
-      .replace('<form ',`<form action="${url}" `)}</section>`}
+    ${panel(db,id)}${event.status==='cancelled'?'':editor(esc,event)}
     ${event.status==='draft'?button('publicar','Publicar'):`<form method="post" action="${url}/check-in">
       <label>Código do ingresso<input name="code" required></label><button>Check-in</button></form>`}
     ${event.status==='published'?button('cancelar','Cancelar evento'):''}`)

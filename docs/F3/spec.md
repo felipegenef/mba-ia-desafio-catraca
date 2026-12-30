@@ -1,0 +1,5 @@
+# Bilheteria
+- F3.A / R09: histórico por identidade de participante, nunca por e-mail da API.
+- F3.B / R03,R05–R08: reservar uma vaga com preço congelado. Pendentes e confirmados contam contra a lotação. Recusa libera vaga.
+- F3.C / R07: serializar disputa pela última vaga e sinalizar esgotamento.
+- F3.D / R06,R08: autenticar antes de validar; não reservar para dados inválidos.
