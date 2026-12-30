@@ -1,6 +1,12 @@
 import { randomUUID } from 'node:crypto'
 
-export const validEmail = value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+export function validEmail(value) {
+  if (typeof value !== 'string' || value.length > 254) return false
+  const [local,domain,...extra] = value.split('@')
+  if (extra.length || !domain?.includes('.') || local.length > 64) return false
+  return local.split('.').every(part=>/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+$/i.test(part)) &&
+    domain.split('.').every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
+}
 
 export function initTickets(db) {
   db.exec(`CREATE TABLE IF NOT EXISTS tickets(

@@ -36,7 +36,7 @@ graph LR
 - F2.A (R01, R02, R04): exigir nome, local, início futuro, lotação inteira positiva e preço positivo na criação e edição. Rascunho tem URL de gestão própria e só aparece nos dois canais ao publicar.
 - F2.B (F1 → F2, R13): outro organizador, participante ou visitante não obtém dados nem opera o evento pela URL direta ou lista.
 - F3.A (F1 → F3, R09): cada participante vê somente suas compras, com evento, código único e status. Compra de parceiro com mesmo e-mail não aparece.
-- F3.B (F2 → F3, R03, R05–R08): reservar imediatamente ao preço atual nos dois canais, sem aguardar pagamento. Bloquear redução abaixo de pendentes + confirmados. Recusa libera vaga; aprovação mantém ocupação.
+- F3.B (F2 → F3, R03, R05, R06, R07, R08): reservar imediatamente ao preço atual nos dois canais, sem aguardar pagamento. Bloquear redução abaixo de pendentes + confirmados. Recusa libera vaga; aprovação mantém ocupação.
 - F3.C (R07): duas rodadas em eventos novos de cinco vagas, cada uma com 30 compras simultâneas: exatamente cinco 202 e 25 respostas 409 sold_out. Vitrine exibe “Ingressos esgotados”.
 - F3.D (R06, R08): API exige chave nas três rotas, respeita prioridade 401/422/404/409 na compra e retorna 404 para ingresso inexistente. Cartão inválido não gera reserva.
 - F4.A (F2 → F4, R04, R10): na gestão, código desconhecido ou de outro evento tem prioridade sobre evento cancelado quando o campo está disponível.

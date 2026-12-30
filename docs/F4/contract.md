@@ -1,3 +1,11 @@
+## F4 · [Critérios do PRD](../PRD.md#critérios-de-aceite)
+
+Dependências: F2 (gestão → A), F3 (ingresso → B). Mapeamento por sufixo de F4: A → R04, R10 · B → R10.
+
+Teste isolado após a subida: `docker compose run --rm --no-deps app node --test tests/entry.test.js` (Node 24, SQLite em memória). Complemente com as verificações abaixo.
+
+Pré-requisitos: [ambiente do README](../../README.md#como-rodar), sessão do proprietário, dois eventos publicados e ingressos dos dois canais. Reservar um evento para testar o cancelamento com o campo de entrada disponível.
+
 `POST /gestao/:id/check-in`, campo `code`, disponível ao proprietário em evento publicado ou cancelado. `events.js` chama `checkIn(db,eventId,code)` e escapa o texto retornado.
 
 Primeira condição aplicável (R10):

@@ -148,6 +148,8 @@ test('F3.D prioridade de erros e cartão inválido sem reserva',async t=>{
   await error(await api('/events/x/purchases',{}),422,'invalid_request')
   await error(await api('/events/x/purchases',payment('0001')),404,'event_not_available')
   const path = `/events/${id}/purchases`
+  for (const buyerEmail of ['a@x..com','a..b@example.com','a@-host.org','@host.org'])
+    await error(await api(path,{...payment('0001'),buyerEmail}),422,'invalid_request')
   await error(await api(path,payment('oops')),422,'invalid_request')
   assert.equal(db.prepare('SELECT count(*) n FROM tickets').get().n,0)
   assert.equal((await api(path,payment('0003'))).status,202)
