@@ -2,8 +2,6 @@ import assert from 'node:assert/strict';
 import { setTimeout as wait } from 'node:timers/promises';
 import { partnerKey } from './seed.js';
 
-const ids = process.argv.slice(2);
-assert.ok(ids.length >= 2 && new Set(ids).size === ids.length, 'Informe dois ou mais IDs distintos de eventos novos com cinco vagas');
 const root = 'http://127.0.0.1:18347/api/partner';
 const headers = { 'X-Api-Key': partnerKey, 'Content-Type': 'application/json' };
 async function get(path) {
@@ -11,7 +9,7 @@ async function get(path) {
   assert.equal(res.status, 200);
   return res.json();
 }
-for (const id of ids) {
+export async function burst(id) {
   const seats = async () => (await get('/events')).find(event => event.id === id)?.availableSeats;
   assert.equal(await seats(), 5);
   const results = await Promise.all(Array.from({ length: 30 }, async (_, index) => {
@@ -41,4 +39,10 @@ for (const id of ids) {
   }
   assert.equal(await seats(), 0);
   console.log(`${id}: 5 × 202, 25 × 409 sold_out, 5 confirmados, 0 vagas`);
+}
+
+if (import.meta.main) {
+  const ids = process.argv.slice(2);
+  assert.ok(ids.length >= 2 && new Set(ids).size === ids.length, 'Informe dois ou mais IDs distintos de eventos novos com cinco vagas');
+  for (const id of ids) await burst(id)
 }
