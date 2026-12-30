@@ -43,9 +43,9 @@ O [PRD](docs/PRD.md) organiza as entregas por dependência. Cada funcionalidade 
 
 **Mapa:** [F1 Identidade](docs/F1/) · [F2 Eventos](docs/F2/) · [F3 Bilheteria](docs/F3/) · [F4 Entrada](docs/F4/) · [F5 Cancelamento](docs/F5/) · [F6 Painel](docs/F6/). Em cada pasta: `spec.md`, `plan.md`, `contract.md` e `reports/`. Consulte [estado](state.json), [instruções aos agentes](AGENTS.md) e [integração](integration.md).
 
-[Matriz de auditoria local](docs/auditoria.md) · [Contrato da API](docs/F3/contract.md)
+[Auditoria local anterior à publicação](docs/auditoria.md) · [Contrato da API](docs/F3/contract.md)
 
-**Wave 4:** `feature/entrada` (`1bbdd57` → `b3f9d97`) e `feature/cancelamento` (`50e502d` → `a989ab4`) foram desenvolvidas em paralelo e integradas localmente. `base-wave-4` preserva a base anterior aos merges para abrir os PRs após revisão. Publicação e links dos PRs pendentes.
+**Wave 4** · [PR #1 — Entrada (F4)](https://github.com/felipegenef/mba-ia-desafio-catraca/pull/1) e [PR #2 — Cancelamento (F5)](https://github.com/felipegenef/mba-ia-desafio-catraca/pull/2) foram integrados à `main` por merge commits. Os intervalos de commits de `feature/entrada` (`1bbdd57` → `b3f9d97`) e `feature/cancelamento` (`50e502d` → `a989ab4`) se sobrepõem. Os PRs foram abertos após a integração local, a partir de `base-wave-4`.
 
 ## Decisões
 
@@ -80,4 +80,4 @@ Use Linux or macOS, Git and Docker Compose v2 or newer. Keep port 18347 free. Ru
 
 Node 24 serves HTML and uses SQLite in a single container to keep setup small and serialize writes. Both channels reserve seats with one conditional insert, counting pending tickets immediately. The simulated gateway settles only pending tickets for published events after 3 or 35 seconds. Cancellation updates all affected tickets atomically.
 
-See the [local audit](docs/auditoria.md), [API contract](docs/F3/contract.md), [feature map](#como-acompanhar), [project state](state.json) and [agent instructions](AGENTS.md). One fresh evaluator per feature starts without the implementation conversation. Evaluators record date, commit, tool, model and evidence against each feature contract. Check-in and cancellation were developed concurrently in separate branches. The original commits remain on `feature/entrada` (F4) and `feature/cancelamento` (F5). Integration is local; GitHub publication and PR links await review.
+See the [pre-publication audit](docs/auditoria.md), [API contract](docs/F3/contract.md), [feature map](#como-acompanhar), [project state](state.json) and [agent instructions](AGENTS.md). One fresh evaluator per feature starts without the implementation conversation. Evaluators record date, commit, tool, model and evidence against each feature contract. [PR #1 — Check-in (F4)](https://github.com/felipegenef/mba-ia-desafio-catraca/pull/1) and [PR #2 — Cancellation (F5)](https://github.com/felipegenef/mba-ia-desafio-catraca/pull/2) were merged into `main` with merge commits. Their original commit intervals overlap. Both PRs were opened after local integration using `base-wave-4` as the initial public base.
