@@ -1,0 +1,1 @@
+F1.A: POST /cadastro (name,email,password) → 303 /login; POST /login (email,password) → 303 / com sid HttpOnly ou 401. POST /logout → 303 /; sid anterior não identifica mais o usuário. GET / exibe perfil autenticado.
