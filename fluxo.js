@@ -1,7 +1,8 @@
 // Run against a disposable local instance with the default gateway timings.
 import assert from 'node:assert/strict'
 import {setTimeout as wait} from 'node:timers/promises'
-import {execFileSync} from 'node:child_process'
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
 import {accounts,partnerKey} from './seed.js'
 
 const base='http://127.0.0.1:18347'
@@ -108,7 +109,8 @@ await check(e3,t6.code,'Evento cancelado')
 await panel(e3,[0,0,0,0,'R$ 0,00',1])
 console.log('E3: resposta tardia ignorada')
 const ids=await Promise.all([4,5].map(n=>create(a,event(n,5,10))))
-execFileSync(process.execPath,['rajada.js',...ids],{stdio:'inherit'})
+const {stdout}=await promisify(execFile)(process.execPath,['rajada.js',...ids])
+process.stdout.write(stdout)
 for(const id of ids) await panel(id,[5,0,0,0,'R$ 50,00',0])
 for(const key of ['', 'invalid']) for(const [path,body] of [['/events'],['/tickets/x'],[`/events/${e1}/purchases`,{}]])
   assert.deepEqual(await api(path,body,401,key),{error:'unauthorized'})
