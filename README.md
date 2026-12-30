@@ -14,13 +14,43 @@ O exercício é fazer as partes funcionarem juntas. Se duas pessoas disputam a �
 | Organizador B | b@example.com | `Demo-B-2026!` |
 | Participante | p@example.com | `Demo-P-2026!` |
 
-Parceiro: `X-Api-Key: catraca-demo-local`. Dados definidos em [seed.js](seed.js); integração com o banco pendente.
+Parceiro: `X-Api-Key: catraca-demo-local`. A [seed](seed.js) roda na inicialização e preserva contas existentes.
+
+## Como rodar
+
+Linux ou macOS, Git e Docker com Compose v2. Node.js LTS local apenas para os scripts HTTP opcionais. Na raiz do clone:
+
+```sh
+docker compose up --build --wait
+```
+
+**Endereços:** `$WEB` e `$API` = `http://127.0.0.1:18347`. [Vitrine](http://127.0.0.1:18347/) · [Gestão](http://127.0.0.1:18347/gestao) · [Meus ingressos](http://127.0.0.1:18347/ingressos).
+
+Entre como A, crie um evento futuro e publique. Em outra janela privada, entre como participante e compre com `4000000000000001`. Recarregue após quatro segundos e use o código na gestão. Não use cartão real.
+
+```sh
+# Gates em banco isolado
+docker compose run --build --rm --no-deps app npm test
+# Opcional: fluxo HTTP de cerca de dois minutos; cria eventos e compras no ambiente ativo
+node fluxo.js
+# Derrubar e descartar os dados locais do container
+docker compose down
+```
 
 ## Como acompanhar
 
 O [PRD](docs/PRD.md) organiza as entregas por dependência. Cada funcionalidade deve ter especificação, plano, contrato verificável e avaliação por outro agente. A última verificação é o fluxo completo em um clone limpo.
 
-**Estado:** planejamento local, sem publicação. Os comandos e as evidências serão registrados após validação.
+**Mapa:** [F1 Identidade](docs/F1/) · [F2 Eventos](docs/F2/) · [F3 Bilheteria](docs/F3/) · [F4 Entrada](docs/F4/) · [F5 Cancelamento](docs/F5/) · [F6 Painel](docs/F6/). Em cada pasta: `spec.md`, `plan.md`, `contract.md` e `reports/`. Consulte [estado](state.json), [instruções aos agentes](AGENTS.md) e [integração](integration.md).
+
+**Wave 4:** `feature/entrada` (`1bbdd57` → `b3f9d97`) e `feature/cancelamento` (`50e502d` → `a989ab4`) foram desenvolvidas em paralelo e integradas localmente. `base-wave-4` preserva a base anterior aos merges para abrir os PRs após revisão. Publicação e links dos PRs pendentes.
+
+## Decisões
+
+- Node 24, HTML no servidor e SQLite em um único processo reduzem a infraestrutura para um container. O banco é descartável, adequado à avaliação local.
+- **R07:** vitrine e API executam o mesmo `INSERT … SELECT` condicionado à disponibilidade. O SQLite serializa escritas e a reserva pendente já ocupa vaga. Não há intervalo entre conferir e reservar. `node rajada.js ID1 ID2` dispara 30 compras em cada evento novo de cinco vagas e exige cinco aceitações e 25 conflitos.
+- **Gateway:** o ingresso guarda resultado simulado e vencimento, não o cartão. Um ciclo de 200 ms liquida somente pendentes de eventos publicados. Finais 0001 e 0003 aprovam; os demais recusam. 0003 e 0004 levam 35 segundos, os outros três segundos. Cancelamento reverte os ingressos em uma transação.
+- **Avaliação:** agentes com contexto novo executam os contratos e registram data, commit, ferramenta, modelo e evidência por commit.
 
 ---
 
@@ -34,10 +64,18 @@ The exercise is about making features work together. Only one buyer can get the 
 
 ## Local demo credentials
 
-See the [demo accounts](#credenciais-de-demonstração-local) above for both organizers and the participant. Partner header: `X-Api-Key: catraca-demo-local`. Fixtures are defined in [seed.js](seed.js); database integration is pending.
+See the [demo accounts](#credenciais-de-demonstração-local) above for both organizers and the participant. Partner header: `X-Api-Key: catraca-demo-local`. Startup runs the idempotent [seed](seed.js).
 
 ## Following the work
 
 The [PRD](docs/PRD.md) groups features by dependency. Each feature needs a specification, plan, testable contract and independent agent review. The final check runs the full flow from a clean clone.
 
-**Status:** local planning, unpublished. Commands and evidence will be added after validation.
+## Running locally
+
+Use Linux or macOS, Git and Docker Compose v2. Run `docker compose up --build --wait` from the repository root. Both web and API use `http://127.0.0.1:18347`. Run `docker compose run --build --rm --no-deps app npm test` for isolated tests. Optionally run `node fluxo.js` with Node LTS to exercise the live demo for about two minutes. `docker compose down` stops the app and discards local data.
+
+## Decisions and artifacts
+
+Node 24 serves HTML and uses SQLite in a single container. Both channels reserve seats with one conditional insert, counting pending tickets immediately. The simulated gateway settles only pending tickets for published events after 3 or 35 seconds. Cancellation updates all affected tickets atomically.
+
+See the [feature map](#como-acompanhar), [project state](state.json) and [agent instructions](AGENTS.md). Fresh evaluators record date, commit, tool, model and evidence against each feature contract. Check-in and cancellation were developed concurrently in separate branches. Integration is local; GitHub publication and PR links await review.

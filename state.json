@@ -1,8 +1,8 @@
 {
-  "F1": {"status":"in_progress","report":null},
-  "F2": {"status":"planned","report":null},
-  "F3": {"status":"planned","report":null},
-  "F4": {"status":"planned","report":null},
-  "F5": {"status":"planned","report":null},
-  "F6": {"status":"planned","report":null}
+  "F1": {"status":"completed","report":"docs/F1/reports/01.md"},
+  "F2": {"status":"completed","report":"docs/F2/reports/01.md"},
+  "F3": {"status":"completed","report":"docs/F3/reports/01.md"},
+  "F4": {"status":"completed","report":"docs/F4/reports/01.md"},
+  "F5": {"status":"completed","report":"docs/F5/reports/01.md"},
+  "F6": {"status":"completed","report":"docs/F6/reports/01.md"}
 }
