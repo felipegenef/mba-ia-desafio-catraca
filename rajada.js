@@ -4,7 +4,7 @@ import { partnerKey } from './seed.js';
 
 const ids = process.argv.slice(2);
 assert.ok(ids.length >= 2 && new Set(ids).size === ids.length, 'Informe dois ou mais IDs distintos de eventos novos com cinco vagas');
-const root = 'http://127.0.0.1:3000/api/partner';
+const root = 'http://127.0.0.1:18347/api/partner';
 const headers = { 'X-Api-Key': partnerKey, 'Content-Type': 'application/json' };
 async function get(path) {
   const res = await fetch(root + path, { headers });

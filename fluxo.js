@@ -4,7 +4,7 @@ import {setTimeout as wait} from 'node:timers/promises'
 import {execFileSync} from 'node:child_process'
 import {accounts,partnerKey} from './seed.js'
 
-const base='http://127.0.0.1:3000'
+const base='http://127.0.0.1:18347'
 const stamp=Date.now()
 function session(){
   let cookie=''
